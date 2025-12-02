@@ -1,0 +1,60 @@
+Total Orders = COUNT('Nike_Sales_Uncleaned (2)'[Order_ID])
+
+Total Profit = SUM('Nike_Sales_Uncleaned (2)'[Profit])
+
+Average Profit = AVERAGE('Nike_Sales_Uncleaned (2)'[Profit])
+
+Average Profit Per Order = [Total Profit]/[Total Orders]
+
+Average_Order_Values = [Total Revenue]/[Total Orders]
+
+AverageProfit per Customer = CALCULATE([Total Profit],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+AverageProfit_by_Region = CALCULATE([Average Profit],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+Avg Discount = AVERAGE('Nike_Sales_Uncleaned (2)'[Discount_Applied])
+
+AVg Discount By Cust = CALCULATE(AVERAGE('Nike_Sales_Uncleaned (2)'[Discount %]),ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+Avg Units sold per customer = DIVIDE([Unit_Sold_by_Customer_category],[Orders by Customer Category])
+
+
+Total Revenue = SUM('Nike_Sales_Uncleaned (2)'[Revenue])
+
+Total Unit Sold = SUM('Nike_Sales_Uncleaned (2)'[Units_Sold])
+
+ReturnCount = CALCULATE(COUNTROWS('Nike_Sales_Uncleaned (2)'),'Nike_Sales_Uncleaned (2)'[Profit]<0)
+
+ReturnRate(%) = DIVIDE([ReturnCount],COUNTROWS('Nike_Sales_Uncleaned (2)'))
+
+Unit_Sold_by_Customer_category = CALCULATE([Total Unit Sold],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+Customer Profit Contribution(%) = DIVIDE([ProfitBy_Customer_Category],CALCULATE([Total Profit],ALL('Nike_Sales_Uncleaned (2)')))
+
+Discount % = DIVIDE('Nike_Sales_Uncleaned (2)'[Discount_Applied],'Nike_Sales_Uncleaned (2)'[MRP])
+
+Net Profit_by_Region = CALCULATE([Total Profit],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+Orders by Customer Category = CALCULATE([Total Orders],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+Profit Contribution(%)_by_region = DIVIDE([Total Profit],CALCULATE([Total Profit],ALL('Nike_Sales_Uncleaned (2)')))
+
+Profit_by_region = CALCULATE([Total Profit],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+ProfitBy_Customer_Category = CALCULATE([Total Profit],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+Regional Return Rate(%) = CALCULATE([ReturnRate(%)],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+Return_By_Region = CALCULATE([ReturnCount],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+Return_count_by_Customer = CALCULATE([ReturnCount],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+ReturnCount = CALCULATE(COUNTROWS('Nike_Sales_Uncleaned (2)'),'Nike_Sales_Uncleaned (2)'[Profit]<0)
+
+ReturnRate (%) by Customer = CALCULATE([ReturnRate(%)],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Gender_Category]))
+
+ReturnRate(%) = DIVIDE([ReturnCount],COUNTROWS('Nike_Sales_Uncleaned (2)'))
+
+Revenue_by_Region = CALCULATE([Total Revenue],ALLEXCEPT('Nike_Sales_Uncleaned (2)','Nike_Sales_Uncleaned (2)'[Region]))
+
+
